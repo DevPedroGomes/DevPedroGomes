@@ -41,22 +41,23 @@ healthchecks.
 
 ### Selected work
 
-Everything below is deployed. The demos run behind per-IP rate limits and spend
-ceilings.
+Everything below is deployed, except the Gomio operation demos, which were online
+from October to November 2026. The live demos run behind per-IP rate limits and
+spend ceilings.
 
 | Project | What it does | Stack |
 |---|---|---|
-| [**Gom · Gomio's voice agent**](https://voz.gomio.com.br/en) | Answers callers, takes their name, phone and reason, and refuses what the business does not do. Next to the conversation, each decision shows the written rule behind it. Talk to her through your microphone, or replay ready-made cases without one. 751 tests, and 9 scripted conversations in each language must pass before every release. | LiveKit Agents, Gemini 3.1 Flash Lite, Cartesia Sonic 3.5, Next.js |
+| [**Gom · Gomio's voice agent**](https://voz.gomio.com.br/en) | Answers callers, takes their name, phone and reason, and refuses what the business does not do. Next to the conversation, each decision shows the written rule behind it. Talk to her through your microphone, or replay ready-made cases without one. 1,057 tests, and 9 scripted conversations in each language must pass before every release. | LiveKit Agents, Gemini 3.1 Flash Lite, Cartesia Sonic 3.5, Next.js |
 | [**Bem Falada · Does the AI recommend this business?**](https://bemfalada.gomio.com.br/en) | Ask an AI "best dentist in Salvador" and a real business either shows up or it does not. Measures which, question by question and live in front of you, and reports only what came back. Detection is exact matching, never fuzzy: a false positive would cost the audit the one thing it sells, which is being checkable. | FastAPI, PostgreSQL queue, OpenRouter (GPT, Gemini), Next.js |
-| [**Gomio operation demos · Real estate, accounting, law firm**](https://portfolio.pgdev.com.br/en/projects/gomio-operation-demos) | A real estate agency you operate from both sides: write as a tenant, then approve the reply in the owner's panel. The same engine runs an accounting firm and a law firm. Code answers the facts and the model only drafts text a person approves. Each visitor gets an isolated copy, and the demos were evaluated with the real model before release. In Portuguese, built for Brazilian businesses. | FastAPI, SQLite, Claude Haiku 4.5, Claude Sonnet 5.5, Playwright |
-| [**BrainHub · Multimodal RAG**](https://group-documents.pgdev.com.br) ([code](https://github.com/DevPedroGomes/brainhub-rag)) | Team Q&A over PDFs, images, audio, video and crawled URLs with cited sources. SSRF-defended URL ingest, tenant-filtered retrieval. | FastAPI, pgvector, Voyage AI, Cohere Rerank, Gemini, Claude |
+| [**Gomio operation demos · Real estate, accounting, law firm**](https://portfolio.pgdev.com.br/en/projects/gomio-operation-demos) | A real estate agency visitors operated from both sides: they wrote as a tenant, then approved the reply in the owner's panel. The same engine ran an accounting firm and a law firm. Code answered the facts and the model only drafted text a person approved. Each visitor got an isolated copy, and the demos were evaluated with the real model before release. In Portuguese, built for Brazilian businesses. Offline since the end of November 2026; the case page has recordings. | FastAPI, SQLite, Claude Haiku 4.5, Claude Sonnet 5.5, Playwright |
+| [**BrainHub · Multimodal RAG**](https://group-documents.pgdev.com.br) ([code](https://github.com/DevPedroGomes/brainhub-rag)) | Team Q&A over PDFs, images, audio, video and crawled URLs with cited sources. SSRF-defended URL ingest, tenant-filtered retrieval. | FastAPI, pgvector, Voyage AI, Cohere Rerank, Claude, OpenAI Realtime |
 | [**AI Web Scraping Agent**](https://scraper.pgdev.com.br) | A URL plus a sentence becomes validated JSON. Multi-layer SSRF and DNS-rebinding defense, prompt-injection isolation, bring-your-own-key across 6 providers, per-key cache scoping. | FastAPI, Next.js, Playwright, SQLite |
 
-Also shipped: [agent-ops](https://github.com/DevPedroGomes/agent-ops), a Python library extracted from a
-document Q&A platform running in production: a spend cap that refuses when it cannot read itself, an
+Also shipped: [agent-ops](https://github.com/DevPedroGomes/agent-ops), a Python library extracted from
+BrainHub, the document Q&A app above: a spend cap that refuses when it cannot read itself, an
 audit trail that answers "why did it decide that" with a rule code, and a durable queue that survives a
-redeploy. And [Diária](https://diaria.pgdev.com.br), a multi-tenant reservation SaaS with RBAC,
-staff invites, encrypted CPF and an audit trail ([code](https://github.com/DevPedroGomes/Reservas_Pousada)).
+redeploy. And [Diária](https://diaria.gomio.com.br), a multi-tenant reservation SaaS with RBAC,
+staff invites, encrypted CPF and an audit trail ([code](https://github.com/DevPedroGomes/diaria)).
 
 ---
 
@@ -97,7 +98,7 @@ allowance and a daily cap.
 
 **Data:** PostgreSQL with pgvector, Redis, SQLite
 
-**AI:** Anthropic SDK, OpenAI SDK, LangGraph, MCP, LiveKit Agents, Cartesia, Voyage AI, Cohere
+**AI:** Anthropic SDK, OpenAI SDK, MCP, LiveKit Agents, Cartesia, Voyage AI, Cohere
 Rerank
 
 **Payments and auth:** Stripe, Better Auth, JWT
