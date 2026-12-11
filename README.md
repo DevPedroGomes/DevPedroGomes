@@ -53,10 +53,10 @@ spend ceilings.
 | [**BrainHub · Multimodal RAG**](https://group-documents.pgdev.com.br) ([code](https://github.com/DevPedroGomes/brainhub-rag)) | Team Q&A over PDFs, images, audio, video and crawled URLs with cited sources. SSRF-defended URL ingest, tenant-filtered retrieval. | FastAPI, pgvector, Voyage AI, Cohere Rerank, Claude, OpenAI Realtime |
 | [**AI Web Scraping Agent**](https://scraper.pgdev.com.br) | A URL plus a sentence becomes validated JSON. Multi-layer SSRF and DNS-rebinding defense, prompt-injection isolation, bring-your-own-key across 6 providers, per-key cache scoping. | FastAPI, Next.js, Playwright, SQLite |
 
-Also shipped: [agent-ops](https://github.com/DevPedroGomes/agent-ops), a Python library extracted from
-BrainHub, the document Q&A app above: a spend cap that refuses when it cannot read itself, an
-audit trail that answers "why did it decide that" with a rule code, and a durable queue that survives a
-redeploy. And [Diária](https://diaria.gomio.com.br), a multi-tenant reservation SaaS with RBAC,
+Also shipped: [pennyguard](https://github.com/DevPedroGomes/pennyguard), hard dollar budgets for
+LLM calls: it reserves the worst-case cost before each call, refuses when a global, per-tenant or
+per-user budget lacks room, and does the check and the charge in one Lua script in Redis, so
+concurrent workers cannot overspend. It started as agent-ops, a library extracted from BrainHub. And [Diária](https://diaria.gomio.com.br), a multi-tenant reservation SaaS with RBAC,
 staff invites, encrypted CPF and an audit trail ([code](https://github.com/DevPedroGomes/diaria)).
 
 ---
