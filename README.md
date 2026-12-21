@@ -1,6 +1,6 @@
 ## Pedro Gomes
 
-Salvador, Brazil. Backend and AI engineer, open to remote roles and contracts.
+Salvador, Brazil. Software and AI engineer, open to remote roles and contracts.
 
 I build AI agents that do the work instead of just answering: book the appointment,
 create the lead in the CRM, issue the payment link, update the order. And I build
@@ -30,7 +30,8 @@ called, and next to the conversation each decision shows the written rule behind
 To measure this kind of agent I built
 [voice-latency-probe](https://github.com/DevPedroGomes/voice-latency-probe), a synthetic
 caller that splits each turn into end of turn, agent and delivery, and is calibrated in CI
-against an agent with known delays.
+against an agent with known delays. On Gom in production it showed the built-in latency
+metric reading 1.36 s short.
 
 **The product around it.** Multi-tenant Postgres with row-level security, Stripe billing
 with idempotent webhooks, metered usage with spend ceilings that actually refuse, auth,
@@ -41,15 +42,13 @@ healthchecks.
 
 ### Selected work
 
-Everything below is deployed, except the Gomio operation demos, which have been
-replaced by guided product demos (in Portuguese). The live demos run behind per-IP rate limits and
-spend ceilings.
+Everything below is deployed. The live demos run behind per-IP rate limits and spend ceilings.
 
 | Project | What it does | Stack |
 |---|---|---|
+| [**Gomio's WhatsApp agents · Accounting, solar, law firms**](https://portfolio.pgdev.com.br/en/projects/document-collection-agent) | Subscription products, on sale in Brazil since December 2026. The accounting one asks each client only for the documents still missing that month, and no reminder goes out without the accountant's approval, tied to a hash of the text and the recipient. Each customer runs in an isolated instance, and CI starts two of them and proves neither can reach the other before an image is published. Guided demos, in Portuguese: [accounting](https://demo-contabil.gomio.com.br), [solar pre-quotes](https://demo-solar.gomio.com.br) and [law firm intake](https://demo-advocacia.gomio.com.br). | FastAPI, SQLite, Claude Haiku 5.5, Claude Sonnet 5.5, WhatsApp Cloud API, Stripe |
 | [**Gom · Gomio's voice agent**](https://voz.gomio.com.br/en) | Answers callers, takes their name, phone and reason, and refuses what the business does not do. Next to the conversation, each decision shows the written rule behind it. Talk to her through your microphone, or replay ready-made cases without one. 1,057 tests, and 9 scripted conversations in each language must pass before every release. | LiveKit Agents, Gemini 3.1 Flash Lite, Cartesia Sonic 3.5, Next.js |
 | [**Bem Falada · Does the AI recommend this business?**](https://bemfalada.gomio.com.br/en) | Ask an AI "best dentist in Salvador" and a real business either shows up or it does not. Measures which, question by question and live in front of you, and reports only what came back. Detection is exact matching, never fuzzy: a false positive would cost the audit the one thing it sells, which is being checkable. | FastAPI, PostgreSQL queue, OpenRouter (GPT, Gemini), Next.js |
-| [**Gomio operation demos · Real estate, accounting, law firm**](https://portfolio.pgdev.com.br/en/projects/gomio-operation-demos) | A real estate agency visitors operated from both sides: they wrote as a tenant, then approved the reply in the owner's panel. The same engine ran an accounting firm and a law firm. Code answered the facts and the model only drafted text a person approved. Each visitor got an isolated copy, and the demos were evaluated with the real model before release. In Portuguese, built for Brazilian businesses. Now offline, replaced by guided product demos for [accounting](https://demo-contabil.gomio.com.br), [law firm intake](https://demo-advocacia.gomio.com.br) and [real estate leads](https://demo-imobiliaria.gomio.com.br); the case page has recordings. | FastAPI, SQLite, Claude Haiku 4.5, Claude Sonnet 5.5, Playwright |
 | [**BrainHub · Multimodal RAG**](https://group-documents.pgdev.com.br) ([code](https://github.com/DevPedroGomes/brainhub-rag)) | Team Q&A over PDFs, images, audio, video and crawled URLs with cited sources. SSRF-defended URL ingest, tenant-filtered retrieval. | FastAPI, pgvector, Voyage AI, Cohere Rerank, Claude, OpenAI Realtime |
 | [**AI Web Scraping Agent**](https://scraper.pgdev.com.br) | A URL plus a sentence becomes validated JSON. Multi-layer SSRF and DNS-rebinding defense, prompt-injection isolation, bring-your-own-key across 6 providers, per-key cache scoping. | FastAPI, Next.js, Playwright, SQLite |
 
