@@ -1,62 +1,46 @@
 ## Pedro Gomes
 
-Salvador, Brazil. Software and AI engineer, open to remote roles and contracts.
+Software and AI engineer in Salvador, Brazil (UTC-3), looking for a full-time remote role.
+Contractor setups are fine.
 
-I build AI agents that do the work instead of just answering: book the appointment,
-create the lead in the CRM, issue the payment link, update the order. And I build
-everything underneath them, which is usually what decides whether a project survives
-contact with production: the API, the database, the billing, the multi-tenancy, and the
-infrastructure it all runs on.
-
-Backend in Python and Node is my core. Most of what I ship has a model somewhere in it,
-but the hard problems are rarely the model. They are cost that nobody is measuring, a
-tenant that can read another tenant's rows, a webhook that gets redelivered and bills
-twice, an agent that says "booked!" when nothing was written anywhere.
+I build LLM agents, real-time voice systems and the Python and Node backends under them.
+The model is rarely the hard part. The hard parts are cost nobody is measuring, a tenant
+that can read another tenant's rows, a webhook that arrives twice and bills twice, and an
+agent that says "booked!" when nothing was written anywhere.
 
 ---
 
-### What I do
+### Code you can read
 
-**Agents that write into your systems.** Book the appointment, create the lead, issue the
-payment link, update the order, then record the request for a person on your team to follow
-up. On WhatsApp, a website widget, Instagram or voice. The agent executes decisions, it does
-not invent them: a deterministic engine built from your written policy decides what is
-allowed, and the model only phrases the answer it was authorised to give. Every decision is logged.
-
-**Voice, in and out.** Telephony that holds up on a real call, including live phone-menu
-navigation and barge-in. [Gom](https://voz.gomio.com.br/en), Gomio's own voice agent,
-checks refusals and known prompt-injection phrases in code before the model is
-called, and next to the conversation each decision shows the written rule behind it.
-To measure this kind of agent I built
-[voice-latency-probe](https://github.com/DevPedroGomes/voice-latency-probe), a synthetic
-caller that splits each turn into end of turn, agent and delivery, and is calibrated in CI
-against an agent with known delays. On Gom in production it showed the built-in latency
-metric reading 1.36 s short.
-
-**The product around it.** Multi-tenant Postgres with row-level security, Stripe billing
-with idempotent webhooks, metered usage with spend ceilings that actually refuse, auth,
-background jobs, and deployment on Docker and Traefik with TLS, security headers and
-healthchecks.
-
----
-
-### Selected work
-
-Everything below is deployed. The live demos run behind per-IP rate limits and spend ceilings.
-
-| Project | What it does | Stack |
+| Repository | What it does | Stack |
 |---|---|---|
-| [**Gomio's WhatsApp agents · Accounting, solar, law firms**](https://portfolio.pgdev.com.br/en/projects/document-collection-agent) | Subscription products, on sale in Brazil since December 2026. The accounting one asks each client only for the documents still missing that month, and no reminder goes out without the accountant's approval, tied to a hash of the text and the recipient. Each customer runs in an isolated instance, and CI starts two of them and proves neither can reach the other before an image is published. Guided demos, in Portuguese: [accounting](https://demo-contabil.gomio.com.br), [solar pre-quotes](https://demo-solar.gomio.com.br) and [law firm intake](https://demo-advocacia.gomio.com.br). | FastAPI, SQLite, Claude Haiku 5.5, Claude Sonnet 5.5, WhatsApp Cloud API, Stripe |
-| [**Gom · Gomio's voice agent**](https://voz.gomio.com.br/en) | Answers callers, takes their name, phone and reason, and refuses what the business does not do. Next to the conversation, each decision shows the written rule behind it. Talk to her through your microphone, or replay ready-made cases without one. 1,057 tests, and 9 scripted conversations in each language must pass before every release. | LiveKit Agents, Gemini 3.1 Flash Lite, Cartesia Sonic 3.5, Next.js |
-| [**Bem Falada · Does the AI recommend this business?**](https://bemfalada.gomio.com.br/en) | Ask an AI "best dentist in Salvador" and a real business either shows up or it does not. Measures which, question by question and live in front of you, and reports only what came back. Detection is exact matching, never fuzzy: a false positive would cost the audit the one thing it sells, which is being checkable. | FastAPI, PostgreSQL queue, OpenRouter (GPT, Gemini), Next.js |
-| [**BrainHub · Multimodal RAG**](https://group-documents.pgdev.com.br) ([code](https://github.com/DevPedroGomes/brainhub-rag)) | Team Q&A over PDFs, images, audio, video and crawled URLs with cited sources. SSRF-defended URL ingest, tenant-filtered retrieval. | FastAPI, pgvector, Voyage AI, Cohere Rerank, Claude, OpenAI Realtime |
-| [**AI Web Scraping Agent**](https://scraper.pgdev.com.br) | A URL plus a sentence becomes validated JSON. Multi-layer SSRF and DNS-rebinding defense, prompt-injection isolation, bring-your-own-key across 6 providers, per-key cache scoping. | FastAPI, Next.js, Playwright, SQLite |
+| [**voice-latency-probe**](https://github.com/DevPedroGomes/voice-latency-probe) | A synthetic caller for LiveKit voice agents. It joins the room like a person, speaks in real time and measures how long the agent takes to answer, split into end of turn, agent and delivery. CI calibrates it against an agent with known delays on a real LiveKit server. The recorded runs are in the repository. | Python, LiveKit, WebRTC |
+| [**pennyguard**](https://github.com/DevPedroGomes/pennyguard) | Dollar budgets for LLM calls: global, per tenant, per user, per hour or per month. It reserves an estimate before each call and refuses it when a budget lacks room, with the check and the charge in one Lua script in Redis. The docs say where the guarantee ends. | Python, Redis |
+| [**BrainHub**](https://github.com/DevPedroGomes/brainhub-rag) ([live](https://group-documents.pgdev.com.br)) | Q&A over a private library of PDFs, images, audio, video and web pages, with cited sources. Hybrid retrieval with reranking, filtered by user. | FastAPI, pgvector, Voyage AI, Cohere Rerank, Claude, OpenAI Realtime |
+| [**Diária**](https://github.com/DevPedroGomes/diaria) ([live](https://diaria.gomio.com.br)) | Multi-tenant reservation system for small inns. A PostgreSQL exclusion constraint rejects overlapping stays, guest documents are encrypted, and staff have roles. | Node, TypeScript, PostgreSQL, Next.js |
+| [**AI Web Scraping Agent**](https://github.com/DevPedroGomes/scraping_agent) ([live](https://scraper.pgdev.com.br)) | A URL and a sentence become structured JSON. Addresses are checked on every request, page text is isolated from the instructions, and you can bring your own key for 6 providers. | FastAPI, Next.js, Playwright, SQLite |
 
-Also shipped: [pennyguard](https://github.com/DevPedroGomes/pennyguard), hard dollar budgets for
-LLM calls: it reserves the worst-case cost before each call, refuses when a global, per-tenant or
-per-user budget lacks room, and does the check and the charge in one Lua script in Redis, so
-concurrent workers cannot overspend. It started as agent-ops, a library extracted from BrainHub. And [Diária](https://diaria.gomio.com.br), a multi-tenant reservation SaaS with RBAC,
-staff invites, encrypted CPF and an audit trail ([code](https://github.com/DevPedroGomes/diaria)).
+Upstream: [livekit/agents#9167](https://github.com/livekit/agents/issues/9167), on agent turns
+that report no latency.
+
+---
+
+### Running, with closed code
+
+I build and run the products of [Gomio](https://gomio.com.br), my own small company:
+
+- **WhatsApp agents** for accounting firms, solar installers and law firms, on sale in Brazil
+  since December 2026. No reminder goes out without the accountant's approval, which is tied to
+  a hash of the text and the recipient. Each subscription gets its own container, network and
+  database, and CI starts two and checks that one cannot reach the other before an image is
+  published. [The case](https://portfolio.pgdev.com.br/en/projects/document-collection-agent),
+  and guided demos in Portuguese: [accounting](https://demo-contabil.gomio.com.br),
+  [solar](https://demo-solar.gomio.com.br), [law](https://demo-advocacia.gomio.com.br).
+- **[Gom](https://voz.gomio.com.br/en)**, a voice agent you can talk to in the browser. Next to
+  the conversation, each decision shows the written rule behind it. LiveKit Agents, Gemini,
+  Cartesia, Next.js.
+- **[Bem Falada](https://bemfalada.gomio.com.br/en)**, which asks AI assistants for a
+  recommendation and records whether a given business shows up. FastAPI, PostgreSQL, Next.js.
 
 ---
 
@@ -70,20 +54,6 @@ so there is no demo, no code and no vendor names.
 [The case](https://portfolio.pgdev.com.br/en/projects/phone-menu-navigation) has the
 architecture and what was measured: in the final validation round of live test calls, all 17
 sessions reached the requested destination.
-
----
-
-### How I work
-
-**Integration before flows.** I prove read and write against the client's sandbox before
-building anything on top of it. That is the step where projects like this fail, so it goes
-first, while the scope can still change.
-
-**Confirmed means written.** The agent only confirms after the target system confirmed the
-write. If it was not written, the agent says so and escalates.
-
-**Spend has a ceiling.** Every paid call is checked against a quota first, with a monthly
-allowance and a daily cap.
 
 ---
 
